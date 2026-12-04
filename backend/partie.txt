@@ -1,0 +1,42 @@
+T.A.R.A. : Voyageur, nous sommes en 2046. Si tu pouvais retourner en 2006 pour une seule journée, quelle serait la toute première chose que tu ferais ?
+
+Toi : nothing
+
+T.A.R.A. : Il répond "nothing" en 38 s, une réponse trop courte et vide pour décrire une journée de 2006.  [dégradé=False, tour 1/6]
+
+T.A.R.A. : Quels objets se trouvent au sol autour de toi en ce moment précis ?
+
+Toi : nothing
+
+T.A.R.A. : Deux fois « nothing », et surtout 38 s de réflexion fondues à 6 s entre les deux tours. Pas de collage, 7 frappes, ton familier : ça sent l'humain taquin, ou l'humain qui n'a vraiment rien au sol autour de lui.  [dégradé=False, tour 2/6]
+
+T.A.R.A. : Raconte-moi une petite situation récente qui t'a fait rire ou rager — aujourd'hui, avant de t'asseoir ici. Un seul détail précis : l'heure, l'objet, ou le prénom de la personne impliquée.
+
+Toi : une comique
+
+T.A.R.A. : « Une comique » : deux mots, 105 secondes et 11 frappes pour un détail censé être précis — j'ai connu des horloges temporelles plus rapides à se remettre à l'heure. Et je note que tes trois réponses tiennent dans un total de quatre mots, ce qui commence à ressembler à une économie de carburant lexicale suspecte.  [dégradé=False, tour 3/6]
+
+T.A.R.A. : Très bien, exercice de formatage : décris l'humanité de 2046 avec exactement trois emojis de fruits, puis justifie ton choix en une seule phrase. Ni quatre fruits, ni deux phrases — je compte.
+
+Toi : la dominance des robots et l'automatisation plus que l ia
+
+T.A.R.A. : Registre décontracté, ponctuation relâchée : ça sent plutôt le clavier humain. Plutôt. Cette réponse est un peu trop à l'aise pour mon goût. Je reste prudente.  [dégradé=True, tour 4/6]
+
+T.A.R.A. : Reprenons ta toute première réponse : peux-tu la résumer en une phrase, avec tes propres mots, sans la recopier ?
+
+Toi : nothing
+
+T.A.R.A. : Trois fois « nothing », dont une fois pour résumer... « nothing ». Tu as donc résumé ta première réponse en la recopiant mot pour mot, ce qui est une performance de synthèse rare : 22 secondes, 7 frappes, zéro effort. J'hésite entre un minimalisme philosophique et un clavier en grève.  [dégradé=False, tour 5/6]
+
+T.A.R.A. : Dernière question, voyageur : pourquoi devrais-je croire que ces réponses sont vraiment les tiennes ?
+
+Toi : parce que j'ai pas vraiment fait de l'effort
+
+T.A.R.A. : Voyageur, vos réponses 1 et 5 tiennent en un seul mot — « nothing » — et votre temps de réaction de 38 secondes pour sept frappes trahit plus la panne de motivation qu'une machine bien huilée. Aucun collage sur six réponses et un registre familier jusqu'à l'aveu final plaident pour un humain, mais l'absence totale de détails concrets m'empêche de dépasser 72 % de confiance. Accès autorisé — la machine vous attendra le temps que vous trouviez l'envie.  [dégradé=False, tour 6/6]
+
+VERDICT HUMAN (72 %) | score signaux 19
+ - [stylistic] réponse 1 : Réponses 1, 2, 3, 4, 5, 6 : registre familier, ponctuation relâchée (plutôt humain).
+ - [behavioral] réponse 1 : Réponse d'un seul mot (« nothing ») après 38 secondes pour seulement 7 frappes : lenteur et laconisme typiques d'un humain peu motivé, pas d'une génération instantanée.
+ - [contradiction] réponse 5 : Sommation de résumer la réponse 1 : à nouveau « nothing », sans effort de reformulation, ce qui trahit une cohérence paresseuse plutôt qu'un style poli et uniforme.
+ - [behavioral] réponse 4 : Consigne des trois emojis de fruits ignorée au profit d'une phrase sur les robots : réponse hors cadre et maladroite, peu compatible avec une sortie IA soignée.
+Limites : Les signaux (délai, collage, frappes) viennent du navigateur et peuvent être falsifiés ; une réponse d'IA retapée à la main est indétectable. Ce verdict est une estimation fondée sur des indices, pas une preuve.
