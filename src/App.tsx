@@ -20,8 +20,23 @@ import { EraSection } from './components/EraSection';
 import { ScrollProgress } from './components/ScrollProgress';
 import { TimelineNavigator } from './components/TimelineNavigator';
 import { LightboxGallery } from './components/LightboxGallery';
+import CyberEscape from './cyber-escape/CyberEscape';
 
 export default function App() {
+  const [isCyberEscape, setIsCyberEscape] = useState(() => window.location.pathname === '/cyber-escape');
+
+  useEffect(() => {
+    const syncRoute = () => setIsCyberEscape(window.location.pathname === '/cyber-escape');
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
+
+  const navigateToEscape = useCallback(() => {
+    window.history.pushState({}, '', '/cyber-escape');
+    setIsCyberEscape(true);
+    window.scrollTo(0, 0);
+  }, []);
+
   const autostart =
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).get('autostart') === '1';
@@ -166,7 +181,7 @@ export default function App() {
 
   const currentEra = getEraForYear(currentYear);
 
-  return (
+  return isCyberEscape ? <CyberEscape onReturn={() => { window.history.pushState({}, '', '/'); setIsCyberEscape(false); }} /> : (
     <div
       data-current-year={currentYear}
       data-current-era={currentEra.id}
@@ -212,6 +227,9 @@ export default function App() {
             >
               Time Portal
             </button>
+            <a href="/cyber-escape" onClick={(e) => { e.preventDefault(); navigateToEscape(); }} className="border border-cyan-300/30 px-3.5 py-1.5 text-xs font-medium text-cyan-200 transition-colors hover:border-cyan-200/70 hover:text-white whitespace-nowrap shrink-0">
+              Cyber Escape
+            </a>
           </header>
 
           <EraSection
