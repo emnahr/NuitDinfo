@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Calendar, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Calendar, X, Archive } from 'lucide-react';
 import {
   ERA_METAS,
   MAX_YEAR,
@@ -19,6 +19,7 @@ interface TimelineNavigatorProps {
   onToggleAudio: () => void;
   unlockedCount: number;
   totalSecretsCount: number;
+  onOpenChronos: () => void;
 }
 
 export function TimelineNavigator({
@@ -28,6 +29,7 @@ export function TimelineNavigator({
   onToggleAudio,
   unlockedCount,
   totalSecretsCount,
+  onOpenChronos,
 }: TimelineNavigatorProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const era = getEraForYear(currentYear);
@@ -158,6 +160,17 @@ export function TimelineNavigator({
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={onOpenChronos}
+            aria-label="Open CHRONOS Archive"
+            data-testid="chronos-archive-btn"
+            className="flex h-9 items-center gap-1.5 border border-white/15 px-2 text-stone-200 transition-colors hover:border-amber-300/60 hover:text-amber-200 sm:px-3"
+          >
+            <Archive className="h-3.5 w-3.5 text-amber-300" />
+            <span className="hidden font-mono-archival text-[9px] tracking-wide md:inline">CHRONOS</span>
+          </button>
 
           {/* Era label & Scrub track */}
           <div className="hidden sm:flex min-w-0 flex-1 flex-col gap-1">

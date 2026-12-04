@@ -21,6 +21,8 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { TimelineNavigator } from './components/TimelineNavigator';
 import { LightboxGallery } from './components/LightboxGallery';
 import CyberEscape from './cyber-escape/CyberEscape';
+import { ChronosArchive } from './chronos/ChronosArchive';
+import { useChronosInvestigation } from './chronos/useChronosInvestigation';
 
 export default function App() {
   const [isCyberEscape, setIsCyberEscape] = useState(() => window.location.pathname === '/cyber-escape');
@@ -46,6 +48,8 @@ export default function App() {
   const [isMuted, setIsMuted] = useState(true);
   const [activeLightbox, setActiveLightbox] = useState<ExhibitItem | null>(null);
   const [unlockedSecretIds, setUnlockedSecretIds] = useState<string[]>([]);
+  const [chronosOpen, setChronosOpen] = useState(false);
+  const chronos = useChronosInvestigation();
   const [transitionState, setTransitionState] = useState<{
     active: boolean;
     fromYear: number;
@@ -238,6 +242,7 @@ export default function App() {
             unlockedSecretIds={unlockedSecretIds}
             onInteractArtifact={handleInteractArtifact}
             onReturnTo2006={() => handleJumpToYear(2006)}
+            investigation={chronos}
           />
 
           <TimelineNavigator
@@ -247,6 +252,7 @@ export default function App() {
             onToggleAudio={handleToggleAudio}
             unlockedCount={unlockedSecretIds.length}
             totalSecretsCount={Object.keys(HIDDEN_SECRETS).length}
+            onOpenChronos={() => setChronosOpen(true)}
           />
 
           <LightboxGallery
@@ -255,6 +261,7 @@ export default function App() {
             onClose={() => setActiveLightbox(null)}
             onSelectExhibit={setActiveLightbox}
           />
+          {chronosOpen && <ChronosArchive investigation={chronos} onClose={() => setChronosOpen(false)} />}
         </>
       )}
 
