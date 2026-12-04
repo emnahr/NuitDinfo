@@ -7,6 +7,7 @@
 - [Lancer et déployer l’application](#run-and-deploy-your-ai-studio-app)
 - [Exécuter le projet en local](#run-locally)
 - [CESI — Concevoir des incohérences subtiles](#cesi--concevoir-des-incohérences-subtiles)
+- [Solutions des énigmes Cyber Escape](#solutions-des-énigmes-cyber-escape)
 
 # Run and deploy your AI Studio app
 
@@ -177,3 +178,44 @@ La combinaison de journal d’activité à heure future, date manquante, copies 
 ### Jouabilité de l’enquête — 20 %
 
 Les visiteurs peuvent consulter les documents dans plusieurs ordres, recueillir six indices référencés, les sélectionner sur un tableau de relations et déposer une théorie libre. Les indices sont conservés localement entre les visites et les réponses ne sont ni notées ni révélées automatiquement.
+
+# Solutions des énigmes Cyber Escape
+
+> **Réservé à la documentation / contient les solutions.** Cette section documente le mini-jeu **THE TIMELINE PARADOX**, accessible depuis le lien Cyber Escape du site. Les quatre étapes restent dans la même page.
+
+## 1. Ghost in the Network
+
+- **Solution :** isoler **NODE-03 — OPS WORKSTATION** (`10.0.0.24`). Ne pas isoler CHRONOS CORE (`NODE-02`).
+- **Démarche :** sélectionner les nœuds pour inspecter leurs détails, puis utiliser **TRACE CONNECTION**. Le jeton suspect part du poste NODE-03, transite par le relais NODE-01 et sort vers NODE-04 (`203.0.113.77`). Le relais n’est donc pas la machine d’origine.
+- **Validation :** sélectionner NODE-03 et cliquer **ISOLATE SELECTED NODE**. L’isolation du cœur est refusée ; l’isolation d’un autre nœud est considérée incorrecte.
+
+## 2. The Impossible Memory
+
+- **Solution :** ordre des captures **P01 → P02 → P03**. La copie manipulée est **P02 / FRAME — BUILD**.
+- **Démarche :** ouvrir les trois photographies pour comparer leurs dates de capture, modification et archivage. Pour P02, la capture date du 17 mai 2042 à 08:42, la modification du 20 mai à 21:14 et l’archivage du 21 mai à 09:02. Les dates de capture des trois images donnent P01 (16 mai), P02 (17 mai), P03 (19 mai).
+- **Indices à inspecter :** récupérer **DELETED / NOTE** et **VIDEO / 08:42**, puis placer les trois images dans l’ordre de capture et verrouiller la reconstruction. L’implémentation exige les cinq éléments inspectés (trois images, note et vidéo) ainsi que l’ordre exact.
+
+## 3. The Language of Machines
+
+- **Solution :** la roue doit être réglée sur un décalage César de **3**, en déchiffrant vers l’arrière. Le système permet de récupérer le décalage en inspectant le message système Legacy Incident, qui indique `03`.
+- **Fragments déchiffrés :**
+  1. `THE TOWER WAS NOT IN THE ORIGINAL RECORD`
+  2. `LOOKING BACKWARD REVEALS THE TRUTH`
+  3. `ECHO-7 HAS THE KEY`
+- **Validation :** décoder les trois fragments avec le décalage 3, puis cliquer **ASSEMBLE KEY**. Le programme identifié est **ECHO-7**.
+
+## 4. Break the Loop
+
+- **Condition fautive :** `if (state.year === 2040 && state.loop < 3)`. Lorsque l’année vaut 2040 et que le compteur est inférieur à 3, le programme remet l’année à 2040, incrémente le compteur et redémarre.
+- **Démarche :** exécuter la simulation avec les valeurs initiales pour observer les redémarrages, puis sélectionner la ligne de condition fautive. Cliquer **PATCH SELECTED CONDITION** neutralise la garde et rend visible la commande de maintenance.
+- **Commande :** `PRESERVE_HISTORY`.
+- **Validation :** exécuter **EXECUTE SAFE RESTORE** après le correctif. La simulation est entièrement locale ; aucun code du pseudoprogramme n’est exécuté par le navigateur.
+
+## Mission finale
+
+Après les quatre étapes, deux conclusions narratives sont proposées :
+
+- **RESTORE** — contient ECHO-7 et rétablit la chronologie officielle ; le rapport final indique que les archives des témoins sont sécurisées.
+- **PRESERVE** — maintient la chronologie altérée et préserve ECHO-7 ; le rapport final indique également que les archives des témoins sont sécurisées.
+
+Ces deux options terminent la mission. Le jeu n’impose pas une réponse unique à ce choix : elles produisent des transmissions et des messages de fin différents.
