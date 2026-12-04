@@ -1,0 +1,6 @@
+{
+  "name": "Time Travel — Living Digital Museum (2006–2046)",
+  "description": "An immersive scroll-driven digital museum and cultural archive travelling continuously from 2006 to 2046.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
