@@ -23,10 +23,14 @@ import { LightboxGallery } from './components/LightboxGallery';
 import CyberEscape from './cyber-escape/CyberEscape';
 import { ChronosArchive } from './chronos/ChronosArchive';
 import { useChronosInvestigation } from './chronos/useChronosInvestigation';
+// avec les imports
+import { TaraChat } from './components/TaraChat';
 
 export default function App() {
   const [isCyberEscape, setIsCyberEscape] = useState(() => window.location.pathname === '/cyber-escape');
 
+// avec les autres useState (près de chronosOpen)
+const [taraOpen, setTaraOpen] = useState(false);
   useEffect(() => {
     const syncRoute = () => setIsCyberEscape(window.location.pathname === '/cyber-escape');
     window.addEventListener('popstate', syncRoute);
@@ -134,7 +138,7 @@ export default function App() {
     audioEngine.playWarpPulse();
 
     window.setTimeout(() => {
-      setHasEntered(true);
+      setTaraOpen(true);
       setCurrentYear(2006);
       window.scrollTo({ top: 0, behavior: 'auto' });
     }, 320);
@@ -142,6 +146,13 @@ export default function App() {
     window.setTimeout(() => {
       setTransitionState((s) => ({ ...s, active: false }));
     }, 950);
+  }, []);
+
+  const handleAuthenticate = useCallback(() => {
+    setTaraOpen(false);
+    setHasEntered(true);
+    setCurrentYear(2006);
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const handleJumpToYear = useCallback(
@@ -191,7 +202,12 @@ export default function App() {
       data-current-era={currentEra.id}
       className="min-h-screen w-full bg-[#050608]"
     >
-      {!hasEntered ? (
+      {!hasEntered && taraOpen ? (
+        <TaraChat
+          onClose={() => setTaraOpen(false)}
+          onAuthenticated={handleAuthenticate}
+        />
+      ) : !hasEntered ? (
         <TimePortal
           onEnter={handleEnterPortal}
           isMuted={isMuted}
