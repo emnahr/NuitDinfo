@@ -12,6 +12,8 @@ import { CinematicImage } from './CinematicImage';
 import { HorizontalGallery } from './HorizontalGallery';
 import { InteractiveObject } from './InteractiveObject';
 import { EraInteractiveMoment } from './EraInteractiveMoment';
+import { ChronosClue } from '../chronos/ChronosClue';
+import type { ChronosInvestigation } from '../chronos/useChronosInvestigation';
 
 interface EraSectionProps {
   onOpenLightbox: (exhibit: ExhibitItem) => void;
@@ -19,6 +21,7 @@ interface EraSectionProps {
   unlockedSecretIds: string[];
   onInteractArtifact: (artifactId: string) => void;
   onReturnTo2006: () => void;
+  investigation: ChronosInvestigation;
 }
 
 export function EraSection({
@@ -27,6 +30,7 @@ export function EraSection({
   unlockedSecretIds,
   onInteractArtifact,
   onReturnTo2006,
+  investigation,
 }: EraSectionProps) {
   const [filter2013Class, setFilter2013Class] = useState('');
 
@@ -476,6 +480,16 @@ export function EraSection({
           <p className="mt-4 max-w-xl text-base leading-relaxed text-stone-700">
             {era5.subtitle}
           </p>
+        <div className="mt-8 max-w-3xl border-y border-stone-900/15 py-4">
+          <p className="font-mono-archival text-[9px] tracking-[0.18em] text-stone-500 uppercase">Visitor routing / entry desk</p>
+          <p className="mt-2 text-sm text-stone-700">A route confirmation is already on file for the eastern archive wing. Select an entrance to continue.</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <button type="button" onClick={() => investigation.setEntrance('East')} className="border border-stone-800/25 px-4 py-2 font-mono-archival text-[9px] tracking-wider text-stone-800 hover:bg-stone-900/5">EAST ARCHIVE</button>
+            <button type="button" onClick={() => investigation.setEntrance('West')} className="border border-stone-800/25 px-4 py-2 font-mono-archival text-[9px] tracking-wider text-stone-800 hover:bg-stone-900/5">WEST ARCHIVE</button>
+            {investigation.entrance && <span className="font-mono-archival text-[9px] text-teal-900">ROUTE FILED · {investigation.entrance.toUpperCase()}</span>}
+          </div>
+          {investigation.entrance && <button type="button" onClick={() => investigation.discover('anomaly-04')} className="mt-3 block font-mono-archival text-[9px] text-stone-600 underline underline-offset-4 hover:text-stone-900">Keep route confirmation</button>}
+        </div>
         </div>
 
         <div className="mx-auto max-w-[1440px] px-4 md:px-10">
@@ -605,6 +619,12 @@ export function EraSection({
           </div>
         </GalleryChapter>
 
+        {investigation.evidence.length >= 3 && <div className="mx-auto max-w-4xl px-6 pt-2">
+          <ChronosClue id="anomaly-06" eyebrow="2046 / EPILOGUE REVISION" title="The description reads differently now" discovered={investigation.evidence.includes('anomaly-06')} onDiscover={investigation.discover} className="text-slate-200">
+            {`Earlier copy: “The incident was successfully prevented.” Current copy: “The incident was never prevented.” Both versions remain in the archive revision history.`}
+          </ChronosClue>
+        </div>}
+
         {/* 2046 Horizon Epilogue */}
         <div
           data-year-anchor={2046}
@@ -617,8 +637,9 @@ export function EraSection({
             Every Moment Leaves a Trace
           </h3>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 md:text-base">
-            From a warm CRT bedroom desk in 2006 to the speculative oceanic skybridges of
-            2046, technology keeps transforming—yet human curiosity remains the signal.
+            {investigation.evidence.length >= 3
+              ? 'The incident was never prevented. Its records remain distributed across the archive, where careful readers can still find them.'
+              : 'The incident was successfully prevented. From a warm CRT bedroom desk in 2006 to the speculative oceanic skybridges of 2046, technology keeps transforming—yet human curiosity remains the signal.'}
           </p>
           <button
             type="button"
